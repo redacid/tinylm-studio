@@ -208,6 +208,8 @@ export function EngineSettingsForm({ engine }: { engine: EngineState }) {
         ))}
       </div>
 
+      {connected && <ConnectedEngine engine={engine} local={mode === "local"} />}
+
       {mode === "remote" && (
         <>
           <Field
@@ -428,6 +430,68 @@ export function EngineSettingsForm({ engine }: { engine: EngineState }) {
             <Icon name="device-floppy" />Save
           </button>
         )}
+      </div>
+    </div>
+  );
+}
+
+/** The engine the app is connected to now: its address and the API key the app sends, so that
+ * other tools (curl, scripts, an OpenAI or Anthropic client) can use the same engine. */
+function ConnectedEngine({
+  engine,
+  local,
+}: {
+  engine: Extract<EngineState, { phase: "ready" }>;
+  local: boolean;
+}) {
+  const [reveal, setReveal] = useState(false);
+  const [copied, setCopied] = useState<"url" | "key" | null>(null);
+  const copy = (what: "url" | "key", text: string) =>
+    navigator.clipboard.writeText(text).then(() => {
+      setCopied(what);
+      setTimeout(() => setCopied(null), 1500);
+    });
+  const key = engine.apiKey;
+  return (
+    <div className="connected-engine">
+      <h4>Connected engine</h4>
+      <div className="settings-field">
+        <span>Address</span>
+        <div className="secret-row">
+          <input readOnly value={engine.url} />
+          <button title="Copy the address" onClick={() => copy("url", engine.url)}>
+            <Icon name={copied === "url" ? "check" : "copy"} />
+            {copied === "url" ? "Copied" : "Copy"}
+          </button>
+        </div>
+      </div>
+      <div className="settings-field">
+        <span>API key</span>
+        {key ? (
+          <div className="secret-row">
+            <input readOnly type={reveal ? "text" : "password"} value={key} />
+            <button
+              title={reveal ? "Hide the key" : "Show the key"}
+              onClick={() => setReveal(!reveal)}
+            >
+              <Icon name={reveal ? "eye-off" : "eye"} />
+              {reveal ? "Hide" : "Show"}
+            </button>
+            <button title="Copy the key" onClick={() => copy("key", key)}>
+              <Icon name={copied === "key" ? "check" : "copy"} />
+              {copied === "key" ? "Copied" : "Copy"}
+            </button>
+          </div>
+        ) : (
+          <input readOnly value="None: the engine answers without a key" />
+        )}
+        <small className="muted">
+          {local
+            ? key
+              ? "The TINYLM_API_KEY from the environment the app was started in (.env with make run). Send it as Authorization: Bearer <key> or x-api-key."
+              : "Set TINYLM_API_KEY in .env (or the environment) and restart the app to require a key."
+            : "The key the app sends with every request: Authorization: Bearer <key> or x-api-key."}
+        </small>
       </div>
     </div>
   );

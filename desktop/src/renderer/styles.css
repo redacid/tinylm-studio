@@ -231,6 +231,9 @@ th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border);
 .key-row .badge { white-space: nowrap; }
 .key-row input { flex: 1; max-width: 420px; }
 .buttons-row { display: flex; gap: 8px; }
+.connected-engine { display: flex; flex-direction: column; gap: 8px; }
+.secret-row { display: flex; gap: 8px; }
+.secret-row input { flex: 1; min-width: 0; font-family: var(--mono, monospace); }
 .search-summary { margin: 4px 0; }
 .provider a { color: var(--accent); }
 

@@ -674,6 +674,16 @@ pod):
 
 ![A remote engine](images/engine-remote.png)
 
+While the app is connected, **Connected engine** shows the engine's address and the API key the
+app sends with every request, so that other tools (curl, scripts, an OpenAI or Anthropic client)
+can use the same engine. The key is hidden until you click **Show**; **Copy** puts the address or
+the key on the clipboard. For **On this computer** the key is the `TINYLM_API_KEY` of the
+environment the app was started in (`.env`, which `make run` exports); without one the field
+says **None** and the engine answers without a key. Send it as `Authorization: Bearer <key>` or
+`x-api-key: <key>`.
+
+![The connected engine's address and API key](images/engine-local.png)
+
 Each engine has its own models, collections, datasets and training runs: switching shows the
 other engine's, nothing is copied. The chat settings below stay with the app.
 
