@@ -2,6 +2,19 @@
 
 Release notes of tinylm-studio: the commits of each release. `make release` adds them.
 
+## 0.1.1 (2026-12-02)
+
+Changes since 0.1.0:
+
+- Settings > Engine: show the connected engine's address and API key (42712a6)
+- tests: keep the developer's TINYLM_* variables and HF_TOKEN out of the tests (3796cdf)
+- tests: wait up to 60 s for the test browser's DevTools port (7f03576)
+- Settings > Engine options: change the HF token and other engine settings in the app (9eaf16b)
+- README: show the API GIF (819e6ed)
+- Record the public API in Swagger UI with make demo-api (cab9858)
+- Move GitHub Actions to Node 24 versions (bb5dd8c)
+- Build engine images on every release tag (8bff89d)
+
 ## 0.1.0 (2026-10-20)
 
 First release.

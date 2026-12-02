@@ -1,6 +1,6 @@
 [project]
 name = "tinylm-engine"
-version = "0.1.0"
+version = "0.1.1"
 description = "Local engine for tinylm-studio: ingestion, retrieval, training and inference."
 requires-python = ">=3.11"
 license = "Apache-2.0"
